@@ -4,6 +4,9 @@
 -- README) plutôt que le volume.
 -- =====================================================================
 
+-- les programmations et les capacités sont des données fictives créées 
+-- pour les tests, et non des données officielles des établissements.
+
 INSERT INTO cinema (nom, adresse) VALUES
 ('Cinéville Dijon', '16 avenue du Maréchal-Foch, 21000 Dijon, France'),
 ('Pathé Dijon', '12 parvis de l’UNESCO, 21000 Dijon, France'),

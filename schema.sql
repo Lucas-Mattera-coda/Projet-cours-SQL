@@ -46,7 +46,9 @@ CREATE TABLE seance (
     id_salle       integer NOT NULL REFERENCES salle(id_salle),
     id_film        integer NOT NULL REFERENCES film(id_film),
     debut          timestamp NOT NULL,
+    -- la date et l'heure ont été regoupé dans le champ timestamp pour faciliter la recherche de période
     prix           numeric(6,2) CHECK (prix IS NULL OR prix >= 0),
+    -- Le prix accepte le NULL car le prix peut être à confirmer
     places_vendues integer NOT NULL DEFAULT 0 CHECK (places_vendues >= 0),
     -- Le sujet interdit deux débuts de séance identiques dans une même salle.
     CONSTRAINT seance_salle_debut_uk UNIQUE (id_salle, debut)
@@ -75,6 +77,7 @@ BEGIN
 END;
 $$;
 
+--TRIGGER pour éviter les ventes supérieures à la capacité de la salle
 CREATE TRIGGER seance_verifier_places_vendues
 BEFORE INSERT OR UPDATE OF id_salle, places_vendues ON seance
 FOR EACH ROW EXECUTE FUNCTION verifier_places_vendues();
@@ -97,12 +100,13 @@ BEGIN
 END;
 $$;
 
+-- TRIGGER pour éviter de réduire la capacité d'une salle sous un nombre de places déjà vendu
 CREATE TRIGGER salle_verifier_baisse_capacite
 BEFORE UPDATE OF capacite ON salle
 FOR EACH ROW EXECUTE FUNCTION verifier_baisse_capacite();
 
 -- ---------------------------------------------------------------------
--- Vues obligatoires : noms et colonnes conformes au contrat du sujet.
+-- Vues obligatoires
 -- ---------------------------------------------------------------------
 CREATE VIEW v_cinema AS
 SELECT nom AS cinema
