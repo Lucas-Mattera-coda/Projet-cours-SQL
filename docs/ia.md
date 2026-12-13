@@ -6,8 +6,9 @@ salut, j'ai besoin de ton aide. Je fais une base de données SQL pour un projet 
 
 2. **Proposition reçue** (extrait utile) :
 
-Dans ton cas, la meilleure solution en SQL est d'utiliser un TRIGGER. C'est justement très pratique pour contrôler une règle entre plusieurs tables.
-L'idée est simple : avant d'ajouter ou de modifier le nombre de places vendues dans une séance, SQL va vérifier que ce nombre ne dépasse pas la capacité de la salle associée.
+L'IA m'a proposé d'utiliser un TRIGGER afin de vérifier automatiquement que le nombre de places vendues ne dépasse pas la capacité de la salle associée.
+
+Le code fourni utilisait cependant une syntaxe MySQL, notamment avec SIGNAL SQLSTATE et DELIMITER.
 
 Exemple fourni par l'IA :
 
@@ -45,15 +46,19 @@ Pour cela, j'ai utilisé plusieurs situations :
 
 - Une salle de 100 places avec 120 places vendues : l'enregistrement doit être refusé.
 
+J'ai également vérifié le fonctionnement avec les tests SQL de mon projet et le script de vérification automatique.
+
 4. **Ce que j'ai gardé, corrigé ou rejeté, et pourquoi** :
 
-J'ai conservé l'utilisation d'un Trigger, car c'est une solution adaptée pour vérifier une règle qui dépend de deux tables différentes.
+J'ai conservé l'utilisation d'un Trigger, car cette solution permet de vérifier une règle qui dépend de deux tables différentes.
 
-En revanche, j'ai dû adapter le code proposé par l'IA, car l'exemple fourni utilisait une syntaxe MySQL alors que mon projet utilise PostgreSQL.
+En revanche, j'ai dû adapter le code proposé par l'IA, car mon projet utilise PostgreSQL et non MySQL.
 
-J'ai donc utilisé une fonction PL/pgSQL associée à un Trigger PostgreSQL.
+J'ai donc créé une fonction en PL/pgSQL associée à un Trigger PostgreSQL.
 
-J'ai également prévu un deuxième Trigger pour empêcher de diminuer la capacité d'une salle en dessous du nombre de places déjà vendues.
+J'ai également ajouté un deuxième Trigger pour empêcher de diminuer la capacité d'une salle en dessous du nombre de places déjà vendues.
+
+Les deux Triggers permettent ainsi de maintenir la cohérence des données.
 
 5. **Ce que j'aurais dû préciser dans le prompt** :
 
