@@ -39,6 +39,21 @@ VALUES (1, 2, '2027-01-20 11:00:00', 8.00, -1);
 INSERT INTO seance (id_salle, id_film, debut, prix, places_vendues)
 VALUES (1, 2, '2027-01-20 12:00:00', 8.00, 121);
 
+-- @accepte vente inférieure à la capacité (trigger)
+INSERT INTO seance
+(id_salle, id_film, debut, prix, places_vendues)
+VALUES (1, 2, '2027-01-20 14:00:00', 8.00, 80);
+
+-- @accepte vente égale à la capacité (trigger)
+INSERT INTO seance
+(id_salle, id_film, debut, prix, places_vendues)
+VALUES (1, 2, '2027-01-20 15:00:00', 8.00, 120);
+
+-- @refuse réduction de capacité sous les ventes existantes (trigger)
+UPDATE salle
+SET capacite = 100
+WHERE id_salle = 1;
+
 -- @refuse deux séances qui commencent au même moment dans la même salle (UNIQUE)
 INSERT INTO seance (id_salle, id_film, debut, prix, places_vendues)
 VALUES (1, 2, '2027-01-11 14:00:00', 8.00, 10);

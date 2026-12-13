@@ -39,13 +39,21 @@ Base de données pour des cinéma avec gestion des séances, des salles et des f
 <!-- Ce que le sujet ne dit pas et que vous avez décidé. Une hypothèse = une
      phrase + pourquoi. Exemple : « Une séance ne projette qu'un film : les
      doubles programmes sont hors sujet. » -->
-- Une séance propose qu'un seul film. Les doubles programmes sont 
-hors sujet
-- Le prix enregistré est le prix plein d'une séance ; les tarifs réduits et abonnements ne sont pas détaillés.
-- La date et l'heure de début sont regroupées dans une seule valeur `timestamp` afin de filtrer correctement les séances d'une semaine, y compris celles du dimanche soir.
+- Une séance propose un seul film, car les doubles
+  programmes ne sont pas pris en compte dans ce projet.
+- Le prix enregistré correspond au tarif plein, car
+  les tarifs réduits et les abonnements ne sont pas
+  demandés dans le sujet.
+- La date et l'heure sont regroupées dans un champ
+  timestamp afin de faciliter les recherches par période.
+- Une salle possède une capacité fixe pendant les
+  séances programmées, afin de simplifier la gestion
+  des places vendues.
 
 
 ## Limites connues
 <!-- Ce que votre modèle ne gère pas (encore). -->
 - Un seul prix plein par séance ; pas de tarifs enfant, étudiant ou réduit.
 - Pas de gestion des horaires de fermeture, du nettoyage ou du temps entre deux séances.
+- La base ne vérifie pas qu'un cinéma possède obligatoirement une salle dès sa création.
+  Cette vérification doit être effectuée lors de l'ajout d'un cinéma.
